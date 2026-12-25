@@ -67,35 +67,55 @@
                     class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
             </div>
 
-            <div>
-                <label for="password" class="block text-sm font-medium mb-2">
-                    Password
-                </label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                    minlength="8"
-                    autocomplete="new-password"
-                    placeholder="Create a password"
-                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
-            </div>
+            
+<div>
+    <label for="password" class="block text-sm font-medium mb-2">
+        Password
+    </label>
 
-            <div>
-                <label for="confirmPassword" class="block text-sm font-medium mb-2">
-                    Confirm Password
-                </label>
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    name="confirmPassword"
-                    required
-                    minlength="8"
-                    autocomplete="new-password"
-                    placeholder="Confirm your password"
-                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
-            </div>
+    <div class="relative">
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+            placeholder="Create a password"
+            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-20 focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+        <button
+            type="button"
+            id="togglePassword"
+            class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-orange-600 font-semibold">
+            Show
+        </button>
+    </div>
+</div>
+
+<div>
+    <label for="confirmPassword" class="block text-sm font-medium mb-2">
+        Confirm Password
+    </label>
+
+    <div class="relative">
+        <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            required
+            minlength="6"
+            placeholder="Confirm your password"
+            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-20 focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+        <button
+            type="button"
+            id="toggleConfirmPassword"
+            class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-orange-600 font-semibold">
+            Show
+        </button>
+    </div>
+</div>
+
 
             <button
                 type="submit"
@@ -114,23 +134,9 @@
 
     </main>
 
-<script>
-    const registerForm = document.getElementById("registerForm");
 
-    registerForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+<script src="register.js"></script>
 
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-
-        if (password !== confirmPassword) {
-            alert("Passwords do not match!");
-            return;
-        }
-
-        alert("Registration form validated successfully!");
-    });
-</script>
 </body>
 </html>
 

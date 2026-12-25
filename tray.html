@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tray | CraveHub</title>
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navigation -->
+    <header class="bg-gray-950 text-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-orange-500">
+                CraveHub
+            </a>
+
+            <a href="index.html" class="hover:text-orange-400 transition-colors">
+                Continue Shopping
+            </a>
+        </nav>
+    </header>
+
+    <!-- Tray -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            My Tray
+        </h1>
+
+        <p class="text-gray-500 mb-8">
+            Your favourite meals, all in one place.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Tray Items -->
+            <section class="md:col-span-2 bg-white rounded-xl shadow-md p-6">
+
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold">Tray Items</h2>
+                    <span class="text-gray-500 text-sm">0 items</span>
+                </div>
+
+                <div id="trayItems" class="space-y-6">
+
+                    <!-- Meal items will be displayed here using JavaScript -->
+
+                    <p class="text-gray-500 text-center py-10">
+                        Your tray is currently empty.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Order Summary -->
+            <aside class="bg-white rounded-xl shadow-md p-6 h-fit">
+
+                <h2 class="text-xl font-semibold mb-6">
+                    Order Summary
+                </h2>
+
+                <div class="flex justify-between mb-4 text-gray-600">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₦0.00</span>
+                </div>
+
+                <div class="flex justify-between mb-4 text-gray-600">
+                    <span>Delivery Fee</span>
+                    <span id="deliveryFee">To be calculated</span>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between font-bold text-lg">
+                    <span>Total</span>
+                    <span id="total">₦0.00</span>
+                </div>
+
+                <p id="deliveryMessage" class="text-sm text-orange-600 mt-4">
+                    Add meals worth ₦50,000 to qualify for free delivery.
+                </p>
+
+                <button
+                    id="checkoutButton"
+                    type="button"
+                    disabled
+                    class="w-full bg-orange-600 text-white font-semibold py-3 rounded-lg mt-6 opacity-50 cursor-not-allowed">
+                    Proceed to Checkout
+                </button>
+
+                <a href="index.html"
+                   class="block text-center text-orange-600 font-medium mt-4 hover:underline">
+                    Continue Shopping
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="tray.js"></script>
+</body>
+</html>
