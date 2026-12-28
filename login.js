@@ -1,5 +1,6 @@
  const passwordInput = document.getElementById("password");
         const togglePassword = document.getElementById("togglePassword");
+        const signIn = document.getElementById("signIn")
 
         togglePassword.addEventListener("click", function () {
             if (passwordInput.type === "password") {
@@ -10,3 +11,4 @@
                 togglePassword.textContent = "Show";
             }
         });
+        signIn.addEventListener("onClick ")

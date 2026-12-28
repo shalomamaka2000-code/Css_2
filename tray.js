@@ -1,10 +1,20 @@
-
 const trayItemsContainer = document.getElementById("trayItems");
+const checkoutButton = document.getElementById("checkoutButton");
 
 function displayTrayItems() {
     const trayItems = JSON.parse(
         localStorage.getItem("trayItems")
     ) || [];
+    checkoutButton.disabled = trayItems.length === 0;
+    checkoutButton.classList.toggle(
+    "opacity-50",
+    checkoutButton.disabled
+);
+
+checkoutButton.classList.toggle(
+    "cursor-not-allowed",
+    checkoutButton.disabled
+);
 
     if (trayItems.length === 0) {
         trayItemsContainer.innerHTML = `
@@ -136,5 +146,15 @@ function calculateOrderSummary() {
         `₦${subtotal.toLocaleString("en-NG")}`;
 }
 
-// Display tray items when the page loads
+checkoutButton.addEventListener("click", function () {
+    const trayItems = JSON.parse(
+        localStorage.getItem("trayItems")
+    ) || [];
+
+    if (trayItems.length === 0) {
+        return;
+    }
+
+    window.location.href = "checkout.html";
+});
 displayTrayItems();
