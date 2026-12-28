@@ -11,4 +11,6 @@
                 togglePassword.textContent = "Show";
             }
         });
-        signIn.addEventListener("onClick ")
+        signIn.addEventListener("click", function () {
+            window.location.href = "index.html";
+        });

@@ -15,7 +15,7 @@ document.getElementById("checkoutSubtotal").textContent =
 
 document.getElementById("checkoutTotal").textContent =
     `₦${subtotal.toLocaleString("en-NG")}`;
-    
+
         if (trayItems.length === 0) {
             checkoutItems.innerHTML = `
                 <p class="text-gray-500 text-sm">
@@ -45,3 +45,25 @@ document.getElementById("checkoutTotal").textContent =
     }
 
     displayCheckoutItems();
+
+const stateSelect = document.getElementById("state");
+const bulkDeliveryMessage = document.getElementById("bulkDeliveryMessage");
+const deliveryFeeElement = document.getElementById("checkoutDeliveryFee");
+const checkoutTotalElement = document.getElementById("checkoutTotal");
+
+stateSelect.addEventListener("change", function () {
+    if (this.value === "Lagos") {
+        bulkDeliveryMessage.classList.add("hidden");
+
+        deliveryFeeElement.textContent = "Awaiting distance";
+    } else if (this.value === "Other") {
+        bulkDeliveryMessage.classList.remove("hidden");
+
+        deliveryFeeElement.textContent = "Unavailable";
+        checkoutTotalElement.textContent = "Delivery unavailable";
+    } else {
+        bulkDeliveryMessage.classList.add("hidden");
+
+        deliveryFeeElement.textContent = "Awaiting address";
+    }
+});
