@@ -40,7 +40,12 @@
                 </h2>
 
                 <form id="checkoutForm" class="space-y-5">
-
+                    <div
+                    id="checkoutMessage"
+                     class="hidden mb-5 p-4 rounded-lg text-sm font-medium"
+                     role="alert"
+                      aria-live="polite"
+                      ></div>
                     <div>
                         <label for="customerName" class="block mb-2 font-medium">
                             Full Name
@@ -57,12 +62,15 @@
                         <label for="phone" class="block mb-2 font-medium">
                             Phone Number
                         </label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            required
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                            placeholder="Enter your phone number">
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="e.g. 08012345678"
+                        pattern="^(?:\+234|234|0)[789][01]\d{8}$"
+                        title="Enter a valid Nigerian phone number."
+                        required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
                     </div>
 
                     <div>
@@ -82,17 +90,15 @@
                             State
                         </label>
                         <select
-                            id="state"
-                            name="state"
-                            required
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
-                            <option value="">Select your state</option>
-                            <option value="Lagos">Lagos</option>
-                            <option value="Other">Other</option>
-                        </select>
+                        id="state"
+                         name="state"
+                         required
+                         class="w-full border border-gray-300 rounded-lg px-4 py-3">
+                          <option value="">Loading states...</option>
+                          </select>
                     </div>
 
-                    <div>
+                 <!-- <div>
     <label for="area" class="block text-sm font-medium text-gray-700 mb-2">
         Area / Neighbourhood
     </label>
@@ -105,7 +111,7 @@
         required
         class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
     >
-</div>
+</div>-->
 
 
                     <div id="bulkDeliveryMessage" class="hidden bg-orange-50 border border-orange-200 p-4 rounded-lg">
