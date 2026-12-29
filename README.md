@@ -1,1 +1,1 @@
-This is a responsive fictional restaurant webpage created using HTML5 and beginner-friendly Bootstrap stylesheet. Built from scratch to with fit to screen model for desktop, tblet and mobile smartphones
+This is a responsive fictional restaurant food ordering webpage created using HTML5 and beginner-friendly Tailwind CDN stylING. Built from scratch to with fit to screen model for desktop, tblet and mobile smartphones
